@@ -7,34 +7,74 @@
     <meta name="theme-color" content="#ffffff" />
     <title>WA Chem — 化学结构工作台</title>
     <link rel="icon" type="image/png" href="assets/wa-chem-logo.png" />
-    <link rel="stylesheet" href="styles.css?v=20261204" />
-    <script defer src="script.js?v=20261204"></script>
+    <link rel="stylesheet" href="wa-family.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=20261204c" />
+    <script src="wa-family.js?v=2"></script>
+    <script defer src="script.js?v=20261204b"></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skipLink">跳到主要内容</a>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="WA Chem 首页" data-i18n-aria="brandHome">
-        <img src="assets/wa-chem-logo.png" alt="" width="42" height="42" />
-        <span>WA Chem</span>
-      </a>
-      <div class="header-actions">
-        <nav aria-label="主要导航" data-i18n-aria="mainNavigation">
+    <header class="wa-header">
+      <div class="wa-header__inner">
+        <a class="wa-brand" href="#top" aria-label="WA Chem 首页" data-i18n-aria="brandHome">
+          <img src="assets/wa-chem-logo.png" alt="" width="36" height="36" />
+          <span>WA Chem</span>
+        </a>
+        <nav class="wa-nav" aria-label="主要导航" data-i18n-aria="mainNavigation">
           <a href="#product" data-i18n="navProduct">产品</a>
           <a href="#releases" data-i18n="navReleases">发布</a>
           <a href="https://github.com/huluxiaohuowa/wachem-web/tree/main/docs" data-i18n="navDocs">文档</a>
           <a href="privacy/" data-i18n="privacyPolicy">隐私政策</a>
           <a href="https://github.com/huluxiaohuowa/wachem-web">GitHub</a>
         </nav>
-        <button class="language-toggle" type="button" data-language-toggle aria-label="Switch to English">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>
-          <span data-language-label>EN</span>
-        </button>
+        <div class="wa-header-tools">
+          <button class="language-toggle wa-pill" type="button" data-language-toggle aria-label="Switch to English">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>
+            <span data-language-label>EN</span>
+          </button>
+          <button class="wa-menu-toggle" type="button" data-wa-menu-toggle aria-expanded="false" aria-controls="wa-drawer" aria-label="打开导航" data-i18n-aria="menuToggle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
       </div>
     </header>
 
+    <div class="wa-drawer" id="wa-drawer" data-wa-drawer role="dialog" aria-modal="true" aria-label="站点导航" data-i18n-aria="drawerLabel">
+      <div class="wa-drawer__backdrop"></div>
+      <div class="wa-drawer__panel">
+        <div class="wa-drawer__head">
+          <span class="wa-brand">
+            <img src="assets/wa-chem-logo.png" alt="" width="36" height="36" />
+            <span>WA Chem</span>
+          </span>
+          <button class="wa-drawer__close" type="button" data-wa-drawer-close aria-label="关闭导航" data-i18n-aria="menuClose">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <nav class="wa-drawer__nav" aria-label="主要导航" data-i18n-aria="mainNavigation">
+          <a href="#product" data-i18n="navProduct">产品</a>
+          <a href="#releases" data-i18n="navReleases">发布</a>
+          <a href="https://github.com/huluxiaohuowa/wachem-web/tree/main/docs" data-i18n="navDocs">文档</a>
+          <a href="privacy/" data-i18n="privacyPolicy">隐私政策</a>
+          <a href="https://github.com/huluxiaohuowa/wachem-web">GitHub</a>
+        </nav>
+        <div class="wa-drawer__foot">
+          <button class="language-toggle wa-pill" type="button" data-language-toggle aria-label="Switch to English">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>
+            <span data-language-label>EN</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-copy">
+        <div class="wa-grid-bg" aria-hidden="true"></div>
+        <div class="wa-aurora" aria-hidden="true">
+          <span class="wa-aurora__blob"></span>
+          <span class="wa-aurora__blob"></span>
+        </div>
+        <div class="hero-copy wa-reveal">
           <h1 id="hero-title" data-i18n-html="heroTitle">把化学结构，<br />自然地画出来</h1>
           <p data-i18n-html="heroBody">
             从手绘与照片识别，到结构校正、保存和导出。<br />
@@ -42,16 +82,16 @@
             可接入 <a href="https://wa-dd.fuluwa.top">WA-DD</a> 进行配体结构编辑管理。
           </p>
           <div class="actions">
-            <a class="button button-primary" href="#releases">
+            <a class="button button-primary wa-button wa-button--primary" href="#releases">
               <span data-i18n="viewReleases">下载安装</span>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
             </a>
-            <a class="button button-secondary" href="https://github.com/huluxiaohuowa/wachem-web">
+            <a class="button button-secondary wa-button wa-button--secondary" href="https://github.com/huluxiaohuowa/wachem-web">
               <span data-i18n="viewProject">查看项目</span>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
             </a>
           </div>
-          <p class="release-note" data-release-status data-i18n="releasePending">首个公开版本准备中</p>
+          <p class="release-note wa-badge" data-release-status data-i18n="releasePending">首个公开版本准备中</p>
         </div>
 
         <figure class="molecule-stage">
@@ -66,18 +106,18 @@
         </figure>
       </section>
 
-      <section class="product-strip" id="product" aria-label="WA Chem 核心流程" data-i18n-aria="productFlow">
-        <div>
+      <section class="product-strip" id="product" aria-label="WA Chem 核心流程" data-i18n-aria="productFlow" data-wa-stagger>
+        <div class="wa-card">
           <span class="strip-number">01</span>
           <h2 data-i18n="naturalDrawing">自然绘制</h2>
           <p data-i18n="naturalDrawingBody">围绕原子、键、环和选择建立低摩擦的编辑体验。</p>
         </div>
-        <div>
+        <div class="wa-card">
           <span class="strip-number">02</span>
           <h2 data-i18n="recognitionCorrection">识别与校正</h2>
           <p data-i18n="recognitionCorrectionBody">让截图、论文图片和手绘结构重新成为可编辑内容。</p>
         </div>
-        <div>
+        <div class="wa-card">
           <span class="strip-number">03</span>
           <h2 data-i18n="saveExchange">保存与交换</h2>
           <p data-i18n="saveExchangeBody">在同一工作区完成保存、格式导入导出与后续计算。</p>
@@ -120,7 +160,7 @@
 
         <div class="experience-panels">
           <article class="experience-panel is-active" id="panel-draw" role="tabpanel" aria-labelledby="tab-draw" data-experience-panel="draw">
-            <div class="experience-copy">
+            <div class="experience-copy wa-reveal">
               <h2 data-i18n="interfaceTitle">专注真实的绘制体验</h2>
               <p data-i18n="interfaceBody">元素、键型和结构属性集中在同一工作区，键鼠操作自然直接，并支持 ACS 1996 文档样式。</p>
               <div class="experience-facts">
@@ -143,7 +183,7 @@
           </article>
 
           <article class="experience-panel" id="panel-recognize" role="tabpanel" aria-labelledby="tab-recognize" aria-hidden="true" inert data-experience-panel="recognize">
-            <div class="experience-copy">
+            <div class="experience-copy wa-reveal">
               <h2 data-i18n="recognizeTitle">从图片到可编辑结构</h2>
               <p data-i18n="recognizeBody">导入截图、论文图片或手绘草图，在设备本地完成识别，再回到画布继续校正。</p>
               <div class="experience-facts"><span data-i18n="onDeviceRecognition">设备端识别</span></div>
@@ -155,7 +195,7 @@
           </article>
 
           <article class="experience-panel" id="panel-assets" role="tabpanel" aria-labelledby="tab-assets" aria-hidden="true" inert data-experience-panel="assets">
-            <div class="experience-copy">
+            <div class="experience-copy wa-reveal">
               <h2 data-i18n="assetsTitle">结构与项目井然有序</h2>
               <p data-i18n="assetsBody">用本地 SDF 资产组织常用分子，并与 WA-DD 项目衔接，随时载入、追加或导出。</p>
               <div class="experience-facts"><span data-i18n="localAssets">本地 SDF 资产</span><span>WA-DD</span></div>
@@ -167,7 +207,7 @@
           </article>
 
           <article class="experience-panel" id="panel-ipad" role="tabpanel" aria-labelledby="tab-ipad" aria-hidden="true" inert data-experience-panel="ipad">
-            <div class="experience-copy">
+            <div class="experience-copy wa-reveal">
               <h2 data-i18n="platformTitle">Mac 与 iPad，统一的不只是界面</h2>
               <p data-i18n="platformBody">同一套原生 Apple 应用，共享编辑器、文档和资产管理逻辑；针对键鼠、触控与 Apple Pencil 自然适配。</p>
               <div class="experience-facts">
@@ -191,7 +231,7 @@
           </article>
 
           <article class="experience-panel" id="panel-web" role="tabpanel" aria-labelledby="tab-web" aria-hidden="true" inert data-experience-panel="web">
-            <div class="experience-copy">
+            <div class="experience-copy wa-reveal">
               <h2 data-i18n="webExperienceTitle">随时进入 Web 工作台</h2>
               <p data-i18n="webExperienceBody">在浏览器中完成结构绘制、图像识别与 SDF 资产管理，并连接 WA-DD 延续配体结构工作流。</p>
               <div class="experience-facts">
@@ -228,12 +268,12 @@
       </section>
 
       <section class="advantage-section" aria-labelledby="advantage-title">
-        <div class="advantage-heading">
+        <div class="advantage-heading wa-reveal">
           <span>Why WA Chem</span>
           <h2 id="advantage-title" data-i18n="advantageTitle">围绕你的数据，做一套真正原生的工作台</h2>
           <p data-i18n="advantageBody">从设备内的数据归属，到跨设备协作与资产组织，WA Chem 的产品逻辑为长期研究工作而设计。</p>
         </div>
-        <div class="advantage-grid">
+        <div class="advantage-grid" data-wa-stagger>
           <article>
             <span>01</span>
             <h3 data-i18n="dataOwnership">数据自主</h3>
@@ -258,15 +298,15 @@
       </section>
 
       <section class="release-section" id="releases" aria-labelledby="releases-title">
-        <div class="release-copy">
+        <div class="release-copy wa-reveal">
           <h2 id="releases-title" data-i18n="getWaChem">获取 WA Chem</h2>
           <p data-i18n="releaseBody">Web 与 VOS 发布包通过 GitHub Releases 提供；iPhone、iPad 与 Mac 版请从 App Store 下载。</p>
           <div class="release-actions">
-            <a class="button button-primary" href="https://github.com/huluxiaohuowa/wachem-web/releases">
+            <a class="button button-primary wa-button wa-button--primary" href="https://github.com/huluxiaohuowa/wachem-web/releases">
               <span data-i18n="goToReleases">前往 Releases</span>
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 5h5v5m0-5-8 8M19 14v5H5V5h5" /></svg>
             </a>
-            <a class="github-link" href="https://github.com/huluxiaohuowa/wachem-web" aria-label="在 GitHub 查看 wachem-web" data-i18n-aria="viewOnGitHub">
+            <a class="github-link wa-button wa-button--secondary" href="https://github.com/huluxiaohuowa/wachem-web" aria-label="在 GitHub 查看 wachem-web" data-i18n-aria="viewOnGitHub">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.88c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
             </a>
           </div>
@@ -280,16 +320,16 @@
         </div>
 
         <div class="latest-downloads" aria-labelledby="latest-downloads-title">
-          <div class="downloads-heading">
+          <div class="downloads-heading wa-reveal">
             <div>
               <span>Latest Release</span>
               <h3 id="latest-downloads-title" data-i18n="chooseDownload">选择下载包</h3>
             </div>
             <a data-release-page href="https://github.com/huluxiaohuowa/wachem-web/releases" data-i18n="viewReleaseNotes">查看版本说明</a>
           </div>
-          <div class="download-list">
+          <div class="download-list" data-wa-stagger>
             <a
-              class="download-item is-pending"
+              class="download-item is-pending wa-card wa-card--interactive"
               data-download-key="deploy"
               href="https://github.com/huluxiaohuowa/wachem-web/releases"
             >
@@ -315,7 +355,7 @@
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 19h14" /></svg>
             </a>
             <a
-              class="download-item"
+              class="download-item wa-card wa-card--interactive"
               href="https://apps.apple.com/app/wa-chem/id6809643025"
               aria-label="前往 App Store"
               data-i18n-aria="openAppleAppStore"
@@ -334,7 +374,7 @@
           </a>
         </div>
 
-        <ol class="release-steps" aria-label="开始使用的三个步骤" data-i18n-aria="gettingStartedSteps">
+        <ol class="release-steps" data-wa-stagger aria-label="开始使用的三个步骤" data-i18n-aria="gettingStartedSteps">
           <li>
             <span>1</span>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 19h14" /></svg>

@@ -12,11 +12,14 @@ test("experience carousel tabs and panels stay in sync", () => {
   assert.match(html, /data-experience-counter>01<\/strong> \/ 05/);
 });
 
-test("privacy policy is linked from both navigation areas", () => {
+test("privacy policy is linked from every navigation area", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const privacyLinks = [...html.matchAll(/<a href="privacy\/"[^>]*data-i18n="privacyPolicy"/g)];
 
-  assert.equal(privacyLinks.length, 2);
+  // header nav, drawer nav and footer nav
+  assert.equal(privacyLinks.length, 3);
+  assert.match(html, /<nav class="wa-nav"[\s\S]*?data-i18n="privacyPolicy"/);
+  assert.match(html, /<nav class="wa-drawer__nav"[\s\S]*?data-i18n="privacyPolicy"/);
 });
 
 test("model copy distinguishes Apple and Web recognition models", () => {

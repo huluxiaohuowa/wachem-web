@@ -7,22 +7,50 @@
     <meta name="theme-color" content="#ffffff" />
     <title>WA Chem 隐私政策 · Privacy Policy</title>
     <link rel="icon" type="image/png" href="../assets/wa-chem-logo.png" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../wa-family.css?v=2" />
+    <link rel="stylesheet" href="../styles.css?v=20261204c" />
+    <script src="../wa-family.js?v=2"></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="../" aria-label="返回 WA Chem 首页">
-        <img src="../assets/wa-chem-logo.png" alt="" width="42" height="42" />
-        <span>WA Chem</span>
-      </a>
-      <nav aria-label="页面语言">
-        <a href="#zh">中文</a>
-        <a href="#en">English</a>
-      </nav>
+    <header class="wa-header">
+      <div class="wa-header__inner">
+        <a class="wa-brand" href="../" aria-label="返回 WA Chem 首页">
+          <img src="../assets/wa-chem-logo.png" alt="" width="36" height="36" />
+          <span>WA Chem</span>
+        </a>
+        <nav class="wa-nav" aria-label="页面语言">
+          <a href="#zh">中文</a>
+          <a href="#en">English</a>
+        </nav>
+        <div class="wa-header-tools">
+          <button class="wa-menu-toggle" type="button" data-wa-menu-toggle aria-expanded="false" aria-controls="wa-drawer" aria-label="打开导航">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
     </header>
 
+    <div class="wa-drawer" id="wa-drawer" data-wa-drawer role="dialog" aria-modal="true" aria-label="站点导航">
+      <div class="wa-drawer__backdrop"></div>
+      <div class="wa-drawer__panel">
+        <div class="wa-drawer__head">
+          <span class="wa-brand">
+            <img src="../assets/wa-chem-logo.png" alt="" width="36" height="36" />
+            <span>WA Chem</span>
+          </span>
+          <button class="wa-drawer__close" type="button" data-wa-drawer-close aria-label="关闭导航">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <nav class="wa-drawer__nav" aria-label="页面语言">
+          <a href="#zh">中文</a>
+          <a href="#en">English</a>
+        </nav>
+      </div>
+    </div>
+
     <main class="policy-page">
-      <header class="policy-hero">
+      <header class="policy-hero wa-reveal">
         <span>WA Chem</span>
         <h1>隐私政策<br /><small>Privacy Policy</small></h1>
         <p>生效日期 / Effective date: 2026-09-09</p>

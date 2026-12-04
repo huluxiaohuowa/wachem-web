@@ -102,6 +102,9 @@ const translations = {
     downloadLabel: (title, filename) => `下载 ${title}：${filename}`,
     languageAction: "Switch to English",
     languageLabel: "EN",
+    menuToggle: "打开导航",
+    menuClose: "关闭导航",
+    drawerLabel: "站点导航",
   },
   en: {
     metaTitle: "WA Chem — Chemical Structure Workspace",
@@ -206,13 +209,16 @@ const translations = {
     downloadLabel: (title, filename) => `Download ${title}: ${filename}`,
     languageAction: "切换到中文",
     languageLabel: "中",
+    menuToggle: "Open navigation",
+    menuClose: "Close navigation",
+    drawerLabel: "Site navigation",
   },
 };
 
 const releaseStatus = document.querySelectorAll("[data-release-status]");
 const releasePageLinks = document.querySelectorAll("[data-release-page]");
-const languageToggle = document.querySelector("[data-language-toggle]");
-const languageLabel = document.querySelector("[data-language-label]");
+const languageToggles = [...document.querySelectorAll("[data-language-toggle]")];
+const languageLabels = [...document.querySelectorAll("[data-language-label]")];
 const experienceSection = document.querySelector(".experience-section");
 const experienceTabs = [...document.querySelectorAll("[data-experience-tab]")];
 const experiencePanels = [...document.querySelectorAll("[data-experience-panel]")];
@@ -308,9 +314,13 @@ function applyLanguage(language) {
   document.querySelectorAll("[data-i18n-content]").forEach((element) => {
     element.setAttribute("content", text(element.dataset.i18nContent));
   });
-  languageToggle.setAttribute("aria-label", text("languageAction"));
-  languageToggle.title = text("languageAction");
-  languageLabel.textContent = text("languageLabel");
+  languageToggles.forEach((toggle) => {
+    toggle.setAttribute("aria-label", text("languageAction"));
+    toggle.title = text("languageAction");
+  });
+  languageLabels.forEach((label) => {
+    label.textContent = text("languageLabel");
+  });
   applyRelease(latestRelease);
 }
 
@@ -412,17 +422,19 @@ const experienceObserver = new IntersectionObserver(([entry]) => {
 }, { threshold: 0.4 });
 experienceObserver.observe(experienceSection);
 
-languageToggle.addEventListener("click", () => {
-  const language = activeLanguage === "zh-CN" ? "en" : "zh-CN";
-  const url = new URL(window.location.href);
-  url.searchParams.set("lang", language);
-  history.replaceState(null, "", url);
-  try {
-    localStorage.setItem("wa-chem-language", language);
-  } catch {
-    // The current page can still switch languages without persistence.
-  }
-  applyLanguage(language);
+languageToggles.forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    const language = activeLanguage === "zh-CN" ? "en" : "zh-CN";
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", language);
+    history.replaceState(null, "", url);
+    try {
+      localStorage.setItem("wa-chem-language", language);
+    } catch {
+      // The current page can still switch languages without persistence.
+    }
+    applyLanguage(language);
+  });
 });
 
 applyLanguage(activeLanguage);
